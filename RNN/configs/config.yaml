@@ -1,0 +1,93 @@
+# Default configurations for the RNN project
+trainer:
+  lr: 0.001
+  wd: 0.01
+  epochs: 10
+  clip_value: 1.0
+  seed: 42
+
+dataloader:
+  dataset: 'binary_freq_classification' # 'mnist', 'cifar', 'chlorineconcentration', 'ecg5000', 'electricdevices', 'forda', 'fordb', 'starlightcurves', 'syntheticcontrol', 'twopatterns', 'wafer', 'uwavegesturelibraryx', 'binary_freq_classification', 'speech_commands'
+  batch_size: 128
+  sequence: true
+  train_subset_ratio: 1.0 #NOTE: Not train ratio, but subset ratio for training set
+  seed: 42
+  data_root: './data'
+  download: false
+  num_workers: 4
+  # Speech Commands-specific options should be passed by override, e.g.
+  # dataloader.dataset=speech_commands
+  # UCR archive datasets can be auto-downloaded with:
+  # dataloader.dataset=chlorineconcentration dataloader.download=true
+  # dataloader.dataset=ecg5000 dataloader.download=true
+  # dataloader.dataset=electricdevices dataloader.download=true
+  # dataloader.dataset=forda dataloader.download=true
+  # dataloader.dataset=fordb dataloader.download=true
+  # dataloader.dataset=starlightcurves dataloader.download=true
+  # dataloader.dataset=syntheticcontrol dataloader.download=true
+  # dataloader.dataset=twopatterns dataloader.download=true
+  # dataloader.dataset=wafer dataloader.download=true
+  # dataloader.dataset=uwavegesturelibraryx dataloader.download=true
+  # +dataloader.speech_commands_labels=[yes,no,up,down,left,right,on,off,stop,go]
+  # +dataloader.speech_commands_root=./data
+  # +dataloader.speech_commands_download=false
+  
+model:
+  name: 'ESN' # 'LinearRNN', 'starndard RNN', 'standard RNN', 'Reservoir', 'ESN'
+  layers: 1
+  hidden_size: 128
+  train_W: false
+  train_W_in: false
+  bias: false
+  nonlinearity: 'linear' # 'tanh', 'relu', 'linear'
+  spectral_radius: 0.9
+  ssm:
+    init: 'foud' # 'fout', 'random'...
+    dt: 0.01
+  tdi: false
+  tdi_lr: 0.001
+  find_ssm_method: 'direct' # 'backprop', 'direct', 'Suu'
+  task_spectrum_method: 'fisher_log_power' # 'fisher_log_power', 'power_variance', 'mean_centered', 'repo_current', 'original'
+  spectral_bias:
+    enabled: false
+    mode: 'hard' # 'hard' trains only the readout, 'soft' also trains mode-parameter residuals
+    task_spectrum_method: 'fisher_log_power'
+    base_family: 'foud'
+    base_mode_ratio: 0.25
+    alpha_min: 0.05
+    alpha_max: 1.0
+    gain_min: 0.1
+    gain_scale: 1.0
+    zoom_strength: 1.0
+    zoom_min: 0.5
+    zoom_max: 2.0
+    residual_scale: 0.2
+    delta_a_rank: 4
+    delta_a_scale: 0.05
+    delta_b_scale: 0.05
+    dynamic_dt:
+      enabled: false
+      scale: 0.2
+      ratio_min: 0.5
+      ratio_max: 2.0
+  num_classes: 10
+
+scheduler:
+  type: 'cosine' # 'cosine', 'step', 'exponential', 'plateau'
+  # For plateau scheduler
+  factor: 0.1
+  patience: 5
+  min_lr: 1e-6
+
+sweep:
+  enabled: true
+  methods:
+    - 'standard_rnn'
+    - 'baseline'
+    - 'tdi'
+    - 'spectral_bias_hard'
+    - 'spectral_bias_hard_gated'
+    - 'spectral_bias_soft'
+    - 'spectral_bias_soft_gated'
+  ratios: [0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.0]
+  seeds: [42, 123, 1024]

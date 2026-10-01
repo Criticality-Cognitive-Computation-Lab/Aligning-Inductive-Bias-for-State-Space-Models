@@ -1,0 +1,8 @@
+_name_: sc
+mfcc: False
+train_subset_ratio: 0.1
+seed: 42
+dropped_rate: 0.
+length: 16000
+all_classes: true # Use original dataset or 10-way version
+__l_max: ${.length}

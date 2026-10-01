@@ -1,0 +1,11 @@
+_name_: cifar
+permute: null
+grayscale: True
+tokenize: False
+augment: False
+cutout: False
+random_erasing: False
+val_split: 0.1
+train_subset_ratio: 1.0
+seed: 42 # For validation split
+# __l_max: 1024

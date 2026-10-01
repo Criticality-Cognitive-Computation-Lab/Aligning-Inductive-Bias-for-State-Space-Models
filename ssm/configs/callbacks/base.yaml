@@ -1,0 +1,27 @@
+learning_rate_monitor:
+  # _target_: pytorch_lightning.callbacks.LearningRateMonitor
+  logging_interval: ${train.interval}
+
+timer:
+  # _target_: callbacks.timer.Timer
+  step: True
+  inter_step: False
+  epoch: True
+  val: True
+
+params:
+  # _target_: callbacks.params.ParamsLog
+  total: True
+  trainable: True
+  fixed: True
+
+first_layer_spectrum:
+  enabled: false
+  log_init: true
+  log_epochs: [1, 5]
+  log_final: true
+  length: null
+  normalization: l2
+  plot_dir: spectrum_evolution
+  log_wandb: true
+  save_csv: true

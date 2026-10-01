@@ -1,0 +1,18 @@
+# @package _global_
+defaults:
+  - /trainer: default
+  - /loader: default
+  - /dataset: freq_classification
+  - /task: multiclass_classification
+  - /optimizer: adamw
+  - /scheduler: plateau
+
+train:
+  monitor: val/accuracy
+  mode: max
+
+encoder: linear
+
+decoder:
+  _name_: sequence
+  mode: pool

@@ -1,0 +1,61 @@
+defaults:
+  - base
+  - override layer: s4
+
+tdi: false
+# Controls which S4 blocks receive the TDI initializer. `first_layer` preserves
+# the original method; `all_layers` applies the same input task spectrum to all
+# S4 blocks in the backbone.
+tdi_scope: first_layer  # first_layer / all_layers
+data_dependent_init: false
+first_layer_n_ssm: null  # null: use model.layer.n_ssm; H/full/heads/true: first layer uses n_ssm=d_model
+# Controlled Mamba-style extension: only SequenceModel layer 0 receives this
+# configuration. epsilon=0 preserves the original FFT LTI execution path.
+selective_delta:
+  enabled: false
+  epsilon: 0.0
+  selector_seed: 0
+  checkpoint_chunk_size: 64  # selective training activation-checkpoint block length; 0 disables
+task_spectrum_method: fisher_log_power
+task_spectrum:
+  normalization: l2
+  sample_spacing: null
+  fisher_reg: 1.0e-4
+  power_eps: 1.0e-6
+  fisher_log_power_mode: normal  # normal / smooth / separate
+  fisher_smoothing_kernel_size: 9
+  fisher_smoothing_passes: 1
+  label_permutation:
+    enabled: false
+    seed: 0
+tdi_optimizer:
+  init_mode: template  # template / optimize
+  learning_rate: 1.0e-3
+  num_iterations: 500
+  normalization: l2
+  peak_init_top_k: null  # auto: use peak_init_top_k_multiplier * d_state
+  peak_init_top_k_multiplier: 1.5
+  peak_init_strategy: auto  # auto / topk / diverse_topk
+  peak_init_min_distance: null
+  verbose: true
+  log_every: 100
+  save_spectrum_plot: true
+  plot_dir: spectrum_figs
+  plot_filename: tdi_spectrum.pdf
+spectral_bias:
+  enabled: false
+  mode: hard
+  task_spectrum_method: ${..task_spectrum_method}
+  normalization: l2
+  residual_scale: 0.2
+  damping_min: 0.05
+  damping_max: 1.0
+  gain_min: 0.1
+  gain_scale: 1.0
+  exclude_dc: true
+  exclude_low_freq_bins: 2
+  selection_strategy: quantile  # quantile / diverse_quantile / diverse_topk
+  selection_min_distance: null
+
+transposed: false # Actually faster than "true"
+tie_dropout: true

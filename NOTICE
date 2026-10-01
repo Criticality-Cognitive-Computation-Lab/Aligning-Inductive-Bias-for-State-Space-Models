@@ -1,0 +1,25 @@
+Aligning Inductive Bias for Data-Efficient Generalization in State Space Models
+Qiyu Chen and Guozhang Chen, Peking University, 2026.
+
+Upstream code and ideas:
+
+- state-spaces/s4: https://github.com/state-spaces/s4
+  The deep SSM framework, S4/S4D implementations, and HiPPO utilities are
+  derived from this project. Its Apache-2.0 license is retained in ssm/LICENSE.
+  Relevant papers include:
+  Albert Gu, Karan Goel, Christopher Re.
+  Efficiently Modeling Long Sequences with Structured State Spaces (ICLR 2022).
+  Albert Gu, Ankit Gupta, Karan Goel, Christopher Re.
+  On the Parameterization and Initialization of Diagonal State Space Models
+  (NeurIPS 2022).
+  Albert Gu, Tri Dao, Stefano Ermon, Atri Rudra, Christopher Re.
+  HiPPO: Recurrent Memory with Optimal Polynomial Projections (NeurIPS 2020).
+
+- Pehlevan-Group/kernel-generalization:
+  https://github.com/Pehlevan-Group/kernel-generalization
+  Kernel-regression theory utilities were adapted from this project.
+  Its MIT license and Copyright (c) 2021 Pehlevan-Group notice are retained
+  in kernel_regression/LICENSE.
+
+The repository's root license does not replace the MIT license and upstream
+copyright notice in kernel_regression/LICENSE.

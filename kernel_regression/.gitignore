@@ -1,0 +1,13 @@
+__pycache__/
+data/
+.vscode/
+figures/
+
+/exp1/data
+/exp2/data
+*.gz
+*.pdf
+*.svg
+*.png
+synthetic_high*/
+synthetic_low*/

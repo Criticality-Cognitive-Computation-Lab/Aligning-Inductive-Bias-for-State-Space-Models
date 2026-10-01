@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying paper."
+title: "Aligning Inductive Bias for Data-Efficient Generalization in State Space Models"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Qiyu
+    affiliation: Peking University
+  - family-names: Chen
+    given-names: Guozhang
+    affiliation: Peking University
+repository-code: "https://github.com/Criticality-Cognitive-Computation-Lab/Aligning-Inductive-Bias-for-State-Space-Models"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "Aligning Inductive Bias for Data-Efficient Generalization in State Space Models"
+  authors:
+    - family-names: Chen
+      given-names: Qiyu
+    - family-names: Chen
+      given-names: Guozhang
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2509.20789"
+      description: "arXiv preprint (cs.LG)"
+  url: "https://arxiv.org/abs/2509.20789"
