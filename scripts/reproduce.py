@@ -115,9 +115,10 @@ def make_runs(args):
                 replacements.update({"wandb.mode": args.wandb_mode,
                                      "wandb.project": "tdi", "wandb.group": variant})
             if dataset == "freq_classification":
-                # Avoid an empty loader at ratios whose subset is smaller than 64.
+                # The all-layer ablation used a larger batch size than the main sweep.
+                batch_size = 128 if experiment == "all-layer" else 64
                 replacements.update({"loader.drop_last": "false",
-                                     "loader.batch_size": str(min(64, max(1, int(10000 * float(ratio)))))})
+                                     "loader.batch_size": str(min(batch_size, max(1, int(10000 * float(ratio)))))})
             if experiment == "extended":
                 replacements["trainer.max_epochs"] = "100" if dataset == "mnist" else "50"
             elif experiment == "all-layer":

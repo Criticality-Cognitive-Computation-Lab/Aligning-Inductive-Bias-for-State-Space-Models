@@ -33,7 +33,7 @@ class ReproductionTests(unittest.TestCase):
         self.assertTrue(frozen.model.spectral_bias.enabled)
         self.assertEqual(frozen.model.spectral_bias.mode, "hard")
 
-    def test_historical_and_matched_all_layer_controls(self):
+    def test_all_layer_variant_capacity_and_scope(self):
         runs = self.runs("--experiment", "all-layer", "--datasets", "mnist",
                          "--ratios", "0.00464", "--seeds", "0")
         first, matched, all_layers = [check_config(run) for run in runs]
@@ -43,6 +43,12 @@ class ReproductionTests(unittest.TestCase):
         self.assertIsNone(all_layers.model.layer.n_ssm)
         self.assertEqual(matched.model.tdi_scope, "first_layer")
         self.assertEqual(all_layers.model.tdi_scope, "all_layers")
+
+    def test_table_f10_frequency_batches(self):
+        runs = self.runs("--experiment", "all-layer", "--variants", "first-all-h", "all",
+                         "--datasets", "freq_classification", "--seeds", "0")
+        self.assertEqual([check_config(run).loader.batch_size for run in runs],
+                         [46, 46, 100, 100, 128, 128])
 
     def test_label_permutation_is_only_enabled_for_its_control(self):
         runs = self.runs("--experiment", "label-permutation", "--datasets", "mnist",

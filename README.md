@@ -13,12 +13,12 @@ Create and activate the environment described in the relevant component README. 
 | One-layer SSMs | [RNN](RNN/README.md) | `python scripts/reproduce.py --experiment one-layer` |
 | Deep SSMs | [SSM](ssm/README.md) | `python scripts/reproduce.py --experiment deep` |
 | Extended training | [SSM](ssm/README.md) | `python scripts/reproduce.py --experiment extended` |
-| All-layer TDI | [SSM](ssm/README.md) | `python scripts/reproduce.py --experiment all-layer` |
+| First-layer vs. all-layer TDI (Table F.10) | [SSM](ssm/README.md#all-layer-comparison) | `python scripts/reproduce.py --experiment all-layer --variants first-all-h all` |
 | Label permutation | [SSM](ssm/README.md) | `python scripts/reproduce.py --experiment label-permutation` |
 
 Use `--datasets`, `--variants`, `--ratios`, and `--seeds` to select runs. `--dry-run` prints commands; `--check-config` validates RNN/SSM configurations without training. W&B is disabled by default. Deep experiments default to one GPU and the PyTorch `naive` kernel backend.
 
-The historical all-layer comparison also changes later-layer capacity. See the [configuration note](ssm/README.md#all-layer-comparison) before interpreting it.
+Table F.10 keeps the number of independent SSMs fixed at `H` in every layer and varies which layers receive TDI.
 
 ## Citation
 
