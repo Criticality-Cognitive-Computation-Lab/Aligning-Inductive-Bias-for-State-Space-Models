@@ -23,14 +23,12 @@ Table F.10 keeps the number of independent SSMs fixed at `H` in every layer and 
 ## Citation
 
 ```bibtex
-@misc{chen2026aligninginductivebiasdataefficient,
+@inproceedings{chen2026aligning,
   title={Aligning Inductive Bias for Data-Efficient Generalization in State Space Models},
   author={Qiyu Chen and Guozhang Chen},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
   year={2026},
-  eprint={2509.20789},
-  archivePrefix={arXiv},
-  primaryClass={cs.LG},
-  url={https://arxiv.org/abs/2509.20789},
+  url={https://openreview.net/forum?id=hr5OmcgyP5}
 }
 ```
 

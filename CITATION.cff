@@ -12,16 +12,13 @@ authors:
 repository-code: "https://github.com/Criticality-Cognitive-Computation-Lab/Aligning-Inductive-Bias-for-State-Space-Models"
 license: Apache-2.0
 preferred-citation:
-  type: generic
+  type: conference-paper
   title: "Aligning Inductive Bias for Data-Efficient Generalization in State Space Models"
   authors:
     - family-names: Chen
       given-names: Qiyu
     - family-names: Chen
       given-names: Guozhang
+  collection-title: "The Fortieth Annual Conference on Neural Information Processing Systems"
   year: 2026
-  identifiers:
-    - type: other
-      value: "arXiv:2509.20789"
-      description: "arXiv preprint (cs.LG)"
-  url: "https://arxiv.org/abs/2509.20789"
+  url: "https://openreview.net/forum?id=hr5OmcgyP5"
